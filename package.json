@@ -1,0 +1,26 @@
+{
+  "name": "competitive-sudoku",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @competitive-sudoku/shared\" \"npm run dev --workspace @competitive-sudoku/server\" \"npm run dev --workspace @competitive-sudoku/web\"",
+    "build": "npm run build --workspace @competitive-sudoku/shared && npm run build --workspace @competitive-sudoku/server && npm run build --workspace @competitive-sudoku/web",
+    "build:web": "npm run build --workspace @competitive-sudoku/shared && npm run build --workspace @competitive-sudoku/web",
+    "build:server": "npm run build --workspace @competitive-sudoku/shared && npm run build --workspace @competitive-sudoku/server",
+    "lint": "npm run lint --workspace @competitive-sudoku/web && npm run lint --workspace @competitive-sudoku/server",
+    "typecheck": "npm run build --workspace @competitive-sudoku/shared && npm run typecheck --workspace @competitive-sudoku/server && npm run typecheck --workspace @competitive-sudoku/web",
+    "start:web": "npm run start --workspace @competitive-sudoku/web",
+    "start:server": "npm run start --workspace @competitive-sudoku/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  },
+  "engines": {
+    "node": ">=20.11.1"
+  }
+}
