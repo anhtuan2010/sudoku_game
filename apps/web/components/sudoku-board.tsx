@@ -64,7 +64,7 @@ export function SudokuBoard({
   return (
     <div className="overflow-auto rounded-[2rem] border border-slate-900/8 bg-white/50 p-3 shadow-inner dark:border-white/10 dark:bg-slate-950/35">
       <div
-        className="mx-auto grid gap-0 rounded-[1.5rem] border border-slate-900/10 bg-white/80 shadow-lg dark:border-white/10 dark:bg-slate-950/80"
+        className="mx-auto grid gap-0 rounded-[1.5rem] border-2 border-slate-900/10 bg-white shadow-lg dark:border-white/10 dark:bg-slate-950"
         style={{
           gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
           width: minWidth,
@@ -91,13 +91,13 @@ export function SudokuBoard({
                 : "text-sm md:text-base";
 
             const borderStyle = {
-              borderTopWidth: row % boxSize === 0 ? 2 : 1,
-              borderLeftWidth: col % boxSize === 0 ? 2 : 1,
-              borderRightWidth: col === size - 1 ? 2 : (col + 1) % boxSize === 0 ? 2 : 1,
-              borderBottomWidth: row === size - 1 ? 2 : (row + 1) % boxSize === 0 ? 2 : 1,
+              borderTopWidth: row === 0 ? 0 : row % boxSize === 0 ? 2 : 1,
+              borderLeftWidth: col === 0 ? 0 : col % boxSize === 0 ? 2 : 1,
+              borderRightWidth: 0,
+              borderBottomWidth: 0,
             } as const;
             const backgroundTone = isInvalid
-              ? "bg-red-500/14"
+              ? "bg-red-100 dark:bg-red-500/15"
               : isSelected
                 ? "bg-[#7ea6ff] dark:bg-[#6f96ef]"
                 : isValueHighlighted && isRelated
@@ -105,10 +105,10 @@ export function SudokuBoard({
                   : isValueHighlighted
                     ? "bg-[#8db1ff] dark:bg-[#6b95eb]"
                     : isRelated
-                      ? "bg-[#e2e8f5] dark:bg-slate-600/72"
+                      ? "bg-[#e2e8f5] dark:bg-slate-800"
                       : isGiven
-                        ? "bg-slate-900/8 dark:bg-white/8"
-                        : "";
+                        ? "bg-slate-50 dark:bg-slate-900"
+                        : "bg-white dark:bg-slate-950";
 
             return (
               <button
@@ -116,7 +116,7 @@ export function SudokuBoard({
                 type="button"
                 onClick={() => onSelect?.(row, col)}
                 className={cn(
-                  "relative aspect-square border border-slate-900/10 transition",
+                  "relative aspect-square border-solid border-slate-900/10 transition dark:border-white/10",
                   compact ? "min-h-7 min-w-7" : size === 9 ? "min-h-10 min-w-10 md:min-h-14 md:min-w-14" : "min-h-8 min-w-8 md:min-h-10 md:min-w-10",
                   interactive && "cursor-pointer",
                   !interactive && "cursor-default",
